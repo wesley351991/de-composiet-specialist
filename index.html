@@ -449,7 +449,7 @@ footer{background:linear-gradient(180deg,#1F1A15,#12100C)}
       <label>Hoogte van de schutting</label><div class="optgrid" id="ogHeight"></div><select id="height" class="hide"><option value=".9">90 cm</option><option value="1">100 cm</option><option value="1.2">120 cm</option><option value="1.5">150 cm</option><option value="1.8" selected>180 cm</option><option value="2">200 cm</option></select>
       <label>Kleur</label><div class="optgrid" id="ogColor"></div><select id="color" class="hide"><option value="teak">Teak</option><option value="oak">Eiken</option><option value="walnut">Walnoot</option><option value="grey">Grijs</option><option value="black" selected>Antraciet</option></select>
       <label for="direction">Richting planken</label><select id="direction"><option value="h">Horizontaal</option><option value="v">Verticaal</option></select>
-      <label for="profile">Profiel</label><select id="profile"><option value="grain">Houtnerf</option><option value="rib">Rhombus</option><option value="brushed">Geborsteld</option></select>
+      <label>Afwerking</label><p class="sub" style="margin:0 0 4px;font-size:.88rem;color:var(--muted)">Voorbeeld in jouw gekozen kleur</p><div class="optgrid" id="ogProf"></div><select id="profile" class="hide"><option value="grain">Houtnerf</option><option value="rib">Rhombus</option><option value="brushed">Geborsteld</option></select>
       <input id="posts" type="hidden" value="alu"><p class="notice" style="margin:14px 0 0">Palen: zwart aluminium, inbegrepen.</p>
       <label for="gate">Poort op zijde A</label><select id="gate"><option value="0">Geen poort</option><option value="1">Enkele poort 90 × 180 cm, aluminium (standaard) – € 750</option><option value="2">Enkele poort 90 × 200 cm, aluminium – € 800</option><option value="3">Enkele poort 100 × 180 cm, ijzer – € 1.150</option><option value="4">Enkele poort 100 × 200 cm, ijzer – € 1.200</option><option value="5">Enkele poort 125 × 180 cm, ijzer – € 1.250</option><option value="6">Enkele poort 125 × 200 cm, ijzer – € 1.350</option><option value="7">Dubbele poort 250 × 180 cm, ijzer – € 2.050</option><option value="8">Dubbele poort 250 × 200 cm, ijzer – € 2.150</option><option value="9">Dubbele poort 300 × 180 cm, ijzer – € 2.300</option><option value="10">Dubbele poort 300 × 200 cm, ijzer – € 2.400</option></select>
       <label>Onderprofiel aluminium</label><p class="notice" style="margin:0 0 8px">Kies de hoogte van het zwarte onderprofiel.</p><div class="optgrid" id="ogBase"></div><select id="base" class="hide"><option value="0.04">4 cm standaard</option><option value="0.09" id="optb9">9 cm (+ € 20 per meter)</option><option value="0.25" id="optb25">25 cm (+ € 50 per meter)</option></select>
@@ -688,7 +688,32 @@ function mk(gid,sid,items){var g=document.getElementById(gid),s=document.getElem
 mk('ogHeight','height',[['.9','90 cm hoog','h90'],['1','100 cm hoog','h100'],['1.2','120 cm hoog','h120'],['1.5','150 cm hoog','h150'],['1.8','180 cm hoog','h180'],['2','200 cm hoog','h200']]);
 mk('ogColor','color',[['teak','Teak','teak'],['oak','Eiken','oak'],['walnut','Walnoot','walnut'],['grey','Grijs','grey'],['black','Antraciet','black']]);
 mk('ogBase','base',[['0.04','4 cm','base3','Inbegrepen'],['0.09','9 cm','base9','+ \u20ac 20 / m'],['0.25','25 cm','base25','+ \u20ac 50 / m']]);
+(function(){
+var T=[['brushed','h','Geborsteld'],['grain','h','Houtnerf'],['rib','h','Rhombus'],['rib','v','Rhombus verticaal']];
+function rnd(seed){return function(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function hex(h){return[1,3,5].map(function(i){return parseInt(h.slice(i,i+2),16)})}
+function rgb(c,f){return'rgb('+c.map(function(v){return Math.max(0,Math.min(255,Math.round(v*f)))}).join(',')+')'}
+function draw(cv,prof,dir,col){var W=cv.width,H=cv.height,x=cv.getContext('2d'),c=hex(col),r=rnd(prof.length*97+(dir==='v'?7:3));
+ x.fillStyle='#F1EDE6';x.fillRect(0,0,W,H);
+ var px=W*.14,py=H*.12,pw=W*.72,ph=H*.76,post=W*.035;
+ var L=px+post,R=px+pw-post,Tp=py+H*.035,B=py+ph-H*.03;
+ x.fillStyle=rgb(c,1);x.fillRect(L,Tp,R-L,B-Tp);
+ if(prof==='brushed'||prof==='grain'){var n=prof==='grain'?70:160;for(var i=0;i<n;i++){var y=Tp+r()*(B-Tp),f=prof==='grain'?(.78+r()*.4):(.86+r()*.26);x.strokeStyle=rgb(c,f);x.globalAlpha=prof==='grain'?.55:.35;x.lineWidth=prof==='grain'?(.6+r()*1.6):(.4+r()*.8);x.beginPath();x.moveTo(L,y);
+   if(prof==='grain'){var a=(r()-.5)*4;x.bezierCurveTo(L+(R-L)*.33,y+a,L+(R-L)*.66,y-a,R,y+(r()-.5)*2)}else x.lineTo(R,y+(r()-.5)*.6);x.stroke()}x.globalAlpha=1;
+  if(prof==='grain'){x.strokeStyle=rgb(c,.72);x.lineWidth=.8;for(var k=1;k<8;k++){var yy=Tp+(B-Tp)*k/8;x.beginPath();x.moveTo(L,yy);x.lineTo(R,yy);x.stroke()}}}
+ else if(dir==='h'){var m=18,h=(B-Tp)/m;for(var j=0;j<m;j++){var y0=Tp+j*h;x.fillStyle=rgb(c,j%2?1:.96);x.fillRect(L,y0,R-L,h);x.fillStyle=rgb(c,1.18);x.fillRect(L,y0,R-L,h*.18);x.fillStyle=rgb(c,.62);x.fillRect(L,y0+h*.8,R-L,h*.2)}}
+ else{var m2=30,w=(R-L)/m2;x.fillStyle=rgb([28,26,24],1);x.fillRect(L,Tp,R-L,B-Tp);for(var q=0;q<m2;q++){var x0=L+q*w;x.fillStyle=rgb(c,q%2?1:.95);x.fillRect(x0+w*.12,Tp,w*.62,B-Tp);x.fillStyle=rgb(c,1.15);x.fillRect(x0+w*.12,Tp,w*.12,B-Tp)}}
+ x.fillStyle='#1E1F21';x.fillRect(px,py,post,ph);x.fillRect(px+pw-post,py,post,ph);x.fillRect(L,Tp-H*.018,R-L,H*.022);x.fillRect(L,B,R-L,H*.025);
+ x.fillStyle='#3a3b3e';x.fillRect(px,py,post*.35,ph);x.fillRect(px+pw-post,py,post*.35,ph)}
+var g=document.getElementById('ogProf');if(!g)return;var sp=document.getElementById('profile'),sd=document.getElementById('direction'),sc=document.getElementById('color');
+var btns=T.map(function(t){var b=document.createElement('button');b.type='button';b.className='opt';var cv=document.createElement('canvas');cv.width=420;cv.height=300;cv.style.cssText='display:block;width:100%;aspect-ratio:1.4;height:auto;border-radius:8px;margin-bottom:6px';b.appendChild(cv);var st=document.createElement('strong');st.textContent=t[2];b.appendChild(st);
+ b.addEventListener('click',function(){sp.value=t[0];sd.value=t[1];sp.dispatchEvent(new Event('input',{bubbles:true}));sd.dispatchEvent(new Event('input',{bubbles:true}));sp.dispatchEvent(new Event('change',{bubbles:true}));sync()});g.appendChild(b);return{b:b,cv:cv,t:t}});
+function sync(){var col='#ac703e';try{col=colors[sc.value]||col}catch(e){}btns.forEach(function(o){draw(o.cv,o.t[0],o.t[1],col);var on=o.t[0]===sp.value&&(o.t[0]!=='rib'||o.t[1]===sd.value);o.b.setAttribute('aria-pressed',String(on))})}
+['input','change'].forEach(function(ev){[sp,sd,sc].forEach(function(e){e.addEventListener(ev,sync)})});
+document.addEventListener('click',function(){setTimeout(sync,0)});setTimeout(sync,0);
+})();
 function syncOpts(){[['ogHeight','height'],['ogColor','color'],['ogBase','base']].forEach(function(p){var v=document.getElementById(p[1]).value;
+
  document.querySelectorAll('#'+p[0]+' .opt').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))})})}
 var _se=syncExample;syncExample=function(){_se();syncOpts()};
 syncOpts();
