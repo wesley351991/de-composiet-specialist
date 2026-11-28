@@ -216,9 +216,9 @@ function render(tot,prev,hits,refs,locs,sys,today,prov,brw,siz,lng,cmp){
  if(LS.length){var t0=locName(LS[0]);ins=ins.replace('</ul>','<li><span class="ic">'+t0[0]+'</span><div><div class="nm" style="white-space:normal">Meeste bezoekers uit '+esc(t0[1])+'</div></div><span class="ct">'+pc(LS[0].count,LT)+'</span></li></ul>')}
  // trechter
  var kz=Math.max(sumc(kl),sumc(pr),sumc(hg),sumc(rc)),cont=wa+bel+off;
- var FU=[['👀','Bezoekers op je site',vis],['📝','Openden de offertetool',offView],['🎨','Maakten een keuze (kleur, hoogte…)',kz],['📞','Namen contact op (offerte, WhatsApp, bellen)',cont]];
+ var FU=[['👀','Bezoekers op je site',vis],['📝','Openden de offertetool',offView],['🎨','Maakten een keuze (kleur, hoogte…)',kz],['📞','Tikten op contact: '+off+'× offerte verstuurd, '+wa+'× WhatsApp, '+bel+'× bellen',cont]];
  var fmax=Math.max(1,vis);
- var fun='<div class="card"><h2>Van bezoeker tot klant</h2><p class="sub">Hoeveel mensen elke stap halen. Hoe smaller de balk, hoe meer mensen afhaken.</p><ul class="list">'+FU.map(function(f,i){var w=Math.max(3,f[2]/fmax*100);return'<li><span class="ic">'+f[0]+'</span><div><div class="nm" style="white-space:normal">'+f[1]+'</div><div class="tr"><i style="width:'+w+'%"></i></div></div><span class="ct">'+nf(f[2])+(i?'<small>'+pc(f[2],vis)+'</small>':'')+'</span></li>'}).join('')+'</ul></div>';
+ var fun='<div class="card"><h2>Van bezoeker tot klant</h2><p class="sub">Hoeveel mensen elke stap halen. Hoe smaller de balk, hoe meer mensen afhaken. Let op: een tik op WhatsApp of Bellen betekent niet altijd dat er echt een bericht of gesprek kwam. Je eigen bezoeken tellen ook mee.</p><ul class="list">'+FU.map(function(f,i){var w=Math.max(3,f[2]/fmax*100);return'<li><span class="ic">'+f[0]+'</span><div><div class="nm" style="white-space:normal">'+f[1]+'</div><div class="tr"><i style="width:'+w+'%"></i></div></div><span class="ct">'+nf(f[2])+(i?'<small>'+pc(f[2],vis)+'</small>':'')+'</span></li>'}).join('')+'</ul></div>';
  // offerte grootte
  var PB=events.filter(function(e){return/^prijs-/.test(e.path)}),MB=events.filter(function(e){return/^meters-/.test(e.path)});
  var po=['prijs-0-1000','prijs-1000-2000','prijs-2000-3000','prijs-3000-5000','prijs-5000+'],mo=['meters-0-5','meters-5-10','meters-10-20','meters-20+'];
