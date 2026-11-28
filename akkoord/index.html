@@ -98,6 +98,7 @@ input[type=text],input[type=date]{font:inherit;color:var(--ink);background:var(-
   <p class="note" id="bewaarTip" style="margin-top:8px">Tip: lukt bewaren niet? Houd je vinger op de afbeelding hierboven en kies "Bewaar in Foto's".</p>
   <a class="btn wa" id="waBtn" target="_blank" rel="noopener">Bevestig ook via WhatsApp</a>
 </section>
+<p style="text-align:center;color:#6B6258;font-size:.85rem;margin:24px 0 8px">De Composiet Specialist · Helmond · KvK 96272287 · <a href="/voorwaarden/" style="color:inherit">Algemene voorwaarden</a></p>
 </div></main>
 
 <script>
@@ -141,7 +142,7 @@ $('#f').addEventListener('submit',async ev=>{
     x.fillStyle='#1C1816';x.font='24px sans-serif';let y=160;[['Offerte',get('nr')||'-'],['Ontwerp',get('ontwerp')||'-'],['Totaalprijs',prijs?eur(prijs):'Volgens offerte']].forEach(([k,v])=>{x.fillStyle='#6B6258';x.fillText(k,40,y);x.fillStyle='#1C1816';x.fillText(String(v).slice(0,70),260,y);y+=38});
     x.fillStyle='#F7F4EE';x.fillRect(40,y+10,W-80,300);const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=cv.toDataURL('image/png')});const sc=Math.min((W-120)/im.width,190/im.height);x.drawImage(im,60,y+25,im.width*sc,im.height*sc);
     x.fillStyle='#C9BBA6';x.fillRect(60,y+225,W-120,2);x.fillStyle='#1C1816';x.font='bold 26px sans-serif';x.fillText('Naam: '+naam,60,y+260);x.fillText('Datum: '+datumNL,60,y+295);
-    x.fillStyle='#6B6258';x.font='20px sans-serif';x.fillText('Digitaal ondertekend op '+tijd+' · akkoord met offerte en algemene voorwaarden',40,600);
+    x.fillStyle='#6B6258';x.font='20px sans-serif';x.fillText('Digitaal ondertekend op '+tijd+' · akkoord met offerte en algemene voorwaarden · KvK 96272287',40,600);
     return await new Promise(r=>c.toBlob(r,'image/png'))})();
   let ok=false;
   try{

@@ -213,6 +213,7 @@ textarea{min-height:80px;resize:vertical}
   <a class="btn ghost" style="width:100%" href="./">Nieuw opleverformulier</a>
   <p class="sub" style="margin-top:12px">Vergeet niet in je dashboard de status op <b>Geplaatst</b> te zetten.</p>
 </section>
+<p style="text-align:center;color:#6B6258;font-size:.85rem;margin:24px 0 8px">De Composiet Specialist · Helmond · KvK 96272287 · <a href="/voorwaarden/" style="color:inherit">Algemene voorwaarden</a></p>
 </div></main>
 
 <div class="bar" id="bar"><div class="w">
@@ -317,7 +318,7 @@ async function rapport(){
  x.font='500 22px '+B;x.fillStyle='#1C1816';wrap(x,'De klant heeft het werk samen met ons nagelopen en verklaart dat het is opgeleverd zoals in dit rapport staat, met eventuele restpunten.',W-2*P).forEach(l=>{x.fillText(l,P,y);y+=30});y+=10;
  const sw=(W-2*P-40)/2;const fd=d=>d?new Date(d+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}):'';
  for(const [id,lab,ox,nm,dt] of [['padK','Handtekening klant',P,v('signaamK'),v('sigdatK')],['padM','Handtekening monteur',P+sw+40,v('signaamM'),v('sigdatM')]]){x.fillStyle='#F7F4EE';x.fillRect(ox,y,sw,250);x.fillStyle='#6B6258';x.font='600 20px '+B;x.fillText(lab,ox+16,y+30);if(PADS[id].st.signed){const s=await img(PADS[id].cv.toDataURL());const sc=Math.min((sw-30)/s.width,140/s.height);x.drawImage(s,ox+15,y+42,s.width*sc,s.height*sc)}x.fillStyle='#C9BBA6';x.fillRect(ox+16,y+192,sw-32,2);x.fillStyle='#1C1816';x.font='600 21px '+B;x.fillText('Naam: '+(nm||'–'),ox+16,y+220);x.fillText('Datum: '+(fd(dt)||'–'),ox+16,y+244)}
- y+=272;x.fillStyle='#6B6258';x.font='500 19px '+B;x.fillText('Ondertekend op '+new Date().toLocaleString('nl-NL')+' · decomposietspecialist.nl · info@decomposietspecialist.nl',P,y);y+=40;
+ y+=272;x.fillStyle='#6B6258';x.font='500 19px '+B;x.fillText('Ondertekend op '+new Date().toLocaleString('nl-NL')+' · decomposietspecialist.nl · info@decomposietspecialist.nl · KvK 96272287',P,y);y+=40;
  const out=document.createElement('canvas');out.width=W;out.height=y;out.getContext('2d').drawImage(c,0,0);return await new Promise(res=>out.toBlob(res,'image/jpeg',0.85));
 }
 // ---------- versturen ----------
