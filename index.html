@@ -597,7 +597,7 @@ async function collage(files){if(!files.length)return null;var imgs=[];for(var k
 function waBtn(u,l){var a=document.createElement('a');a.className='btn wabtn';a.href=u;a.target='_blank';a.rel='noopener';a.textContent=l;return a}
 // Offerteaanvragen gaan via FormSubmit (formsubmit.co) naar dit adres:
 var FORM_EMAIL='2b89cc8d17fdd2b307c2dc297c094dd2';
-var INBOX_URL='';function sendInbox(type,velden){if(!INBOX_URL)return;try{fetch(INBOX_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:type,velden:velden})}).catch(function(){})}catch(e){}}
+var INBOX_URL='https://script.google.com/macros/s/AKfycbxkewCjU7T_RhIraiGQmE8KsQBFJPyc0LPFF0WULkl2UzhuMe_4u_--MJQzkd5wylRs/exec';function sendInbox(type,velden){if(!INBOX_URL)return;try{fetch(INBOX_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:type,velden:velden})}).catch(function(){})}catch(e){}}
 document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();
  var f=this,n=el('naam').value.trim(),m=el('mail').value.trim(),p=el('pc').value.trim(),err=el('err');
  if(!n||!/^\S+@\S+\.\S+$/.test(m)||!p){err.textContent='Vul je naam, e-mailadres en postcode in.';err.style.display='block';return}
