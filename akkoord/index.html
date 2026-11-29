@@ -44,11 +44,12 @@ input[type=text],input[type=date]{font:inherit;color:var(--ink);background:var(-
 @media(max-width:480px){dl div{grid-template-columns:1fr;gap:2px}}
 .g2{display:grid;grid-template-columns:1.4fr 1fr;gap:0 10px}@media(max-width:420px){.g2{grid-template-columns:1fr}}
 .chk a{color:var(--brown)}
+.toplogo{display:block;height:46px;width:auto;margin:0 0 14px}
 </style>
 </head>
 <body>
 <header class="top"><div class="w">
-  <small>De Composiet Specialist</small>
+  <img src="/logo-kaart.png" alt="De Composiet Specialist" class="toplogo">
   <h1>Akkoordverklaring</h1>
   <p>Controleer je offerte, ga akkoord met de voorwaarden en zet je handtekening.</p>
 </div></header>
@@ -138,7 +139,7 @@ $('#f').addEventListener('submit',async ev=>{
   const datumNL=$('#datum').value?new Date($('#datum').value+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}):'';
   const data={_subject:'AKKOORD offerte'+(get('nr')?' '+get('nr'):'')+' – '+naam,_template:'table',Status:'Akkoord gegeven en ondertekend',Naam:naam,'Ondertekend door':naam,'Datum handtekening':datumNL||$('#datum').value,'Ondertekend op':tijd,Offerte:get('nr')||'-',Adres:[get('adres'),get('plaats')].filter(Boolean).join(', ')||'-',Ontwerp:get('ontwerp')||'-',Poort:get('poort')||'-',Extra:get('extra')||'-',Plaatsing:get('plaatsing')||'In overleg',Totaalprijs:prijs?eur(prijs):'Volgens offerte',Aanbetaling:aanb+'%','Akkoord offerte':'Ja','Akkoord voorwaarden':'Ja (incl. algemene voorwaarden, versie november 2026)'};
   const blob=await (async()=>{const W=1200,c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=620;x.fillStyle='#fff';x.fillRect(0,0,W,620);
-    x.fillStyle='#1C1816';x.fillRect(0,0,W,110);x.fillStyle='#C49A62';x.font='700 22px sans-serif';x.fillText('DE COMPOSIET SPECIALIST',40,45);x.fillStyle='#F1E9DB';x.font='bold 40px sans-serif';x.fillText('AKKOORDVERKLARING',40,90);
+    x.fillStyle='#1C1816';x.fillRect(0,0,W,110);try{const lgk=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='/logo-kaart.png'});const lh=70,lw=lgk.width*lh/lgk.height;x.drawImage(lgk,40,20,lw,lh);x.fillStyle='#F1E9DB';x.font='bold 34px sans-serif';x.textAlign='right';x.fillText('AKKOORDVERKLARING',W-40,68);x.textAlign='left'}catch(e){x.fillStyle='#C49A62';x.font='700 22px sans-serif';x.fillText('DE COMPOSIET SPECIALIST',40,45);x.fillStyle='#F1E9DB';x.font='bold 40px sans-serif';x.fillText('AKKOORDVERKLARING',40,90)}
     x.fillStyle='#1C1816';x.font='24px sans-serif';let y=160;[['Offerte',get('nr')||'-'],['Ontwerp',get('ontwerp')||'-'],['Totaalprijs',prijs?eur(prijs):'Volgens offerte']].forEach(([k,v])=>{x.fillStyle='#6B6258';x.fillText(k,40,y);x.fillStyle='#1C1816';x.fillText(String(v).slice(0,70),260,y);y+=38});
     x.fillStyle='#F7F4EE';x.fillRect(40,y+10,W-80,300);const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=cv.toDataURL('image/png')});const sc=Math.min((W-120)/im.width,190/im.height);x.drawImage(im,60,y+25,im.width*sc,im.height*sc);
     x.fillStyle='#C9BBA6';x.fillRect(60,y+225,W-120,2);x.fillStyle='#1C1816';x.font='bold 26px sans-serif';x.fillText('Naam: '+naam,60,y+260);x.fillText('Datum: '+datumNL,60,y+295);

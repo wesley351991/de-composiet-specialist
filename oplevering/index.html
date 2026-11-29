@@ -71,11 +71,12 @@ textarea{min-height:80px;resize:vertical}
 .rapport{width:100%;border-radius:10px;border:1px solid var(--line);margin-top:12px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.92rem}.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.toplogo{display:block;height:46px;width:auto;margin:0 0 14px}
 </style>
 </head>
 <body>
 <header class="top"><div class="w">
-  <small>De Composiet Specialist</small>
+  <img src="/logo-kaart.png" alt="De Composiet Specialist" class="toplogo">
   <h1>Opleverformulier</h1>
   <nav class="steps" id="steps" aria-label="Stappen"></nav>
 </div></header>
@@ -301,8 +302,8 @@ function wrap(x,t,w){const out=[];String(t).split('\n').forEach(par=>{let line='
 async function rapport(){
  const W=1240,P=60,c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=6000;x.fillStyle='#fff';x.fillRect(0,0,W,c.height);
  let y=0;const H='Barlow Condensed, Arial Narrow, sans-serif',B='Figtree, Arial, sans-serif';
- x.fillStyle='#1C1816';x.fillRect(0,0,W,170);try{const lg=await img('/apple-touch-icon.png');x.drawImage(lg,P,35,100,100)}catch(e){}
- x.fillStyle='#C49A62';x.font='700 22px '+B;x.fillText('DE COMPOSIET SPECIALIST',P+125,70);x.fillStyle='#F1E9DB';x.font='800 56px '+H;x.fillText('OPLEVERRAPPORT',P+122,125);
+ x.fillStyle='#1C1816';x.fillRect(0,0,W,170);try{const lg=await img('/logo-kaart.png');const lh=76,lw=lg.width*lh/lg.height;x.drawImage(lg,P,22,lw,lh)}catch(e){x.fillStyle='#C49A62';x.font='700 22px '+B;x.fillText('DE COMPOSIET SPECIALIST',P,70)}
+ x.fillStyle='#F1E9DB';x.font='800 50px '+H;x.fillText('OPLEVERRAPPORT',P,150);
  x.font='500 22px '+B;x.fillStyle='#D8CBB8';x.textAlign='right';x.fillText(new Date(v('datum')+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}),W-P,70);if(v('nr'))x.fillText('Klus '+v('nr'),W-P,105);x.textAlign='left';y=220;
  const sec=t=>{y+=14;x.fillStyle='#8A6238';x.font='800 34px '+H;x.fillText(t.toUpperCase(),P,y);y+=14;x.fillStyle='#DDD3C4';x.fillRect(P,y,W-2*P,2);y+=36};
  const kv=(k,val)=>{if(!val)return;x.font='500 24px '+B;x.fillStyle='#6B6258';x.fillText(k,P,y);x.font='600 24px '+B;x.fillStyle='#1C1816';wrap(x,val,W-2*P-260).forEach((l,i)=>{x.fillText(l,P+260,y+i*32)});y+=Math.max(1,wrap(x,val,W-2*P-260).length)*32+6};
