@@ -79,7 +79,7 @@ input[type=text],input[type=date]{font:inherit;color:var(--ink);background:var(-
   <form class="card" id="f" novalidate>
     <h2>Akkoord geven</h2>
     <label class="chk"><input type="checkbox" id="ok1"> <span>Ik ga akkoord met de offerte en de prijs hierboven.</span></label>
-    <label class="chk"><input type="checkbox" id="ok2"> <span>Ik heb de voorwaarden hierboven en de <a href="/voorwaarden/" target="_blank" rel="noopener">algemene voorwaarden</a> gelezen en ga ermee akkoord.</span></label>
+    <label class="chk"><input type="checkbox" id="ok2"> <span>Ik heb de voorwaarden hierboven en de <a href="/voorwaarden/" target="_blank" rel="noopener">algemene voorwaarden</a> gelezen en ga ermee akkoord.</span></label><p style="margin:6px 0 0 30px;font-size:.88rem"><a href="/voorwaarden/algemene-voorwaarden-de-composiet-specialist.pdf" download>📄 Algemene voorwaarden downloaden (PDF)</a></p>
     <label class="f" style="margin-top:16px">Handtekening</label>
     <div class="sig"><canvas id="pad" aria-label="Teken hier je handtekening"></canvas><div class="ph" id="ph">Teken hier met je vinger</div></div>
     <div class="sigbar"><span>Teken in het vak hierboven</span><button type="button" class="link" id="clear">Wissen</button></div>
@@ -96,6 +96,7 @@ input[type=text],input[type=date]{font:inherit;color:var(--ink);background:var(-
   <p id="doneTxt">We hebben je akkoordverklaring ontvangen en nemen snel contact met je op over de planning. Hieronder staat je ondertekende kopie.</p>
   <img id="kopie" alt="Je ondertekende akkoordverklaring" style="width:100%;border:1px solid var(--line);border-radius:10px;margin-top:14px">
   <button class="btn" type="button" id="bewaar">Bewaar je akkoordverklaring</button>
+  <a class="btn" style="margin-top:8px;display:inline-block" href="/voorwaarden/algemene-voorwaarden-de-composiet-specialist.pdf" download>Download de algemene voorwaarden (PDF)</a>
   <p class="note" id="bewaarTip" style="margin-top:8px">Tip: lukt bewaren niet? Houd je vinger op de afbeelding hierboven en kies "Bewaar in Foto's".</p>
   <a class="btn wa" id="waBtn" target="_blank" rel="noopener">Bevestig ook via WhatsApp</a>
 </section>
