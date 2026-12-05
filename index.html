@@ -620,12 +620,11 @@ document.getElementById('form').addEventListener('submit',function(e){e.preventD
  window.gcEv('prijs-'+pb,'Prijs offerte');window.gcEv('meters-'+mb,'Meters offerte')}catch(x){}
  try{window.open(wa,'_blank','noopener')}catch(x){}
  if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent='Bezig met versturen…'}
- data["Situatiefoto's"]=SIT.length?SIT.length+' foto(\'s), zie bijlage':'Geen';
- var sendJson=function(){return fetch('https://formsubmit.co/ajax/'+FORM_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})};
- (SIT.length?collage(SIT).then(function(bl){if(!bl)return sendJson();var fd=new FormData();Object.keys(data).forEach(function(k){fd.append(k,data[k])});fd.append('attachment',bl,'situatie-'+n.replace(/\W+/g,'-')+'.jpg');
-   return fetch('https://formsubmit.co/ajax/'+FORM_EMAIL,{method:'POST',headers:{Accept:'application/json'},body:fd}).then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})}).catch(function(){data["Situatiefoto's"]='Foto\'s konden niet mee; vraag de klant ze via WhatsApp te sturen';return sendJson()})}):sendJson())
+ data["Situatiefoto's"]=SIT.length?SIT.length+' foto(\'s) gekozen – klant stuurt ze via WhatsApp':'Geen';
+ var sendJson=function(){var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},20000);return fetch('https://formsubmit.co/ajax/'+FORM_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ac?ac.signal:undefined}).then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})}).finally(function(){clearTimeout(to)})};
+ sendJson().catch(function(){if(btn)btn.textContent='Nog een keer proberen…';return sendJson()})
  .then(function(){f.style.display='none';var o=el('ok');o.style.display='block';
-  o.innerHTML='';var t=document.createElement('p');t.style.margin='0 0 14px';t.textContent='Bedankt, '+n+'! We hebben je aanvraag voor '+ontwerp+' (indicatief '+el('price').textContent+' incl. plaatsing) ontvangen en nemen snel contact met je op via '+m+'.'+(SIT.length?' Je foto\'s zijn meegestuurd.':' Heb je foto\'s van de situatie? Stuur ze gerust via WhatsApp.');o.append(t,waBtn(wa,'Stuur je offerte ook via WhatsApp'))})
+  o.innerHTML='';var t=document.createElement('p');t.style.margin='0 0 14px';t.textContent='Bedankt, '+n+'! We hebben je aanvraag voor '+ontwerp+' (indicatief '+el('price').textContent+' incl. plaatsing) ontvangen en nemen snel contact met je op via '+m+'.'+(SIT.length?' Stuur je foto\'s van de situatie nog even via WhatsApp (knop hieronder), dan kunnen we de offerte nauwkeuriger maken.':' Heb je foto\'s van de situatie? Stuur ze gerust via WhatsApp.');o.append(t,waBtn(wa,'Stuur je offerte ook via WhatsApp'))})
  .catch(function(){err.innerHTML='';var t=document.createElement('span');t.textContent='Versturen per e-mail is niet gelukt. Stuur je offerte via WhatsApp, dan ontvangen wij hem direct.';err.append(t,document.createElement('br'),waBtn(wa,'Offerte via WhatsApp sturen'));err.style.display='block'})
  .finally(function(){if(btn){btn.disabled=false;btn.textContent=btn.dataset.t}})});
 
