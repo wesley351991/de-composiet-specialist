@@ -207,7 +207,7 @@ textarea{min-height:80px;resize:vertical}
 <section class="card done" id="done" hidden>
   <div class="big">✅</div>
   <h2 style="margin-top:6px">Oplevering verstuurd</h2>
-  <p class="sub" id="donetxt">Het opleverrapport staat in je mail (info@decomposietspecialist.nl).</p>
+  <p class="sub" id="donetxt">De gegevens staan in je mail (info@decomposietspecialist.nl). Het rapport hieronder kun je delen met de klant of bewaren.</p>
   <img class="rapport" id="rapportimg" alt="Opleverrapport">
   <button class="btn" type="button" id="share">Rapport delen met klant</button>
   <a class="btn wa" id="waKlant" target="_blank" rel="noopener" hidden>Bedankje via WhatsApp</a>
@@ -255,7 +255,8 @@ function addRp(t='',d=''){const w=document.createElement('div');w.className='rp'
 $('#addrp').onclick=()=>addRp();
 // ---------- foto's ----------
 function fotoUI(k){const inp=$('#f'+k),pv=$('#p'+k);function show(){pv.innerHTML='';FOTO[k].forEach((f,i)=>{const d=document.createElement('div');d.className='th';const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='Foto '+k+' '+(i+1);const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Foto verwijderen');x.onclick=()=>{FOTO[k].splice(i,1);show()};d.append(im,x);pv.append(d)})}
- inp.addEventListener('change',()=>{[...inp.files].forEach(f=>{if(FOTO[k].length<4&&/^image\//.test(f.type))FOTO[k].push(f)});inp.value='';show()})}
+ inp.addEventListener('change',async()=>{const fs=[...inp.files].filter(f=>/^image\//.test(f.type));inp.value='';for(const f of fs){if(FOTO[k].length>=4)break;FOTO[k].push(await shrink(f))}show()})}
+async function shrink(f){try{const u=URL.createObjectURL(f),i=await new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=u});const sc=Math.min(1,1000/Math.max(i.width,i.height));if(sc===1&&f.size<600000){URL.revokeObjectURL(u);return f}const c=document.createElement('canvas');c.width=Math.round(i.width*sc);c.height=Math.round(i.height*sc);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',0.8))}catch(e){return f}}
 fotoUI('voor');fotoUI('na');
 // ---------- betaling ----------
 const eur=n=>'€ '+(+n||0).toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -320,7 +321,7 @@ async function rapport(){
  const sw=(W-2*P-40)/2;const fd=d=>d?new Date(d+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}):'';
  for(const [id,lab,ox,nm,dt] of [['padK','Handtekening klant',P,v('signaamK'),v('sigdatK')],['padM','Handtekening monteur',P+sw+40,v('signaamM'),v('sigdatM')]]){x.fillStyle='#F7F4EE';x.fillRect(ox,y,sw,250);x.fillStyle='#6B6258';x.font='600 20px '+B;x.fillText(lab,ox+16,y+30);if(PADS[id].st.signed){const s=await img(PADS[id].cv.toDataURL());const sc=Math.min((sw-30)/s.width,140/s.height);x.drawImage(s,ox+15,y+42,s.width*sc,s.height*sc)}x.fillStyle='#C9BBA6';x.fillRect(ox+16,y+192,sw-32,2);x.fillStyle='#1C1816';x.font='600 21px '+B;x.fillText('Naam: '+(nm||'–'),ox+16,y+220);x.fillText('Datum: '+(fd(dt)||'–'),ox+16,y+244)}
  y+=272;x.fillStyle='#6B6258';x.font='500 19px '+B;x.fillText('Ondertekend op '+new Date().toLocaleString('nl-NL')+' · decomposietspecialist.nl · info@decomposietspecialist.nl · KvK 96272287',P,y);y+=40;
- const out=document.createElement('canvas');out.width=W;out.height=y;out.getContext('2d').drawImage(c,0,0);return await new Promise(res=>out.toBlob(res,'image/jpeg',0.85));
+ const out=document.createElement('canvas');out.width=W;out.height=y;out.getContext('2d').drawImage(c,0,0);return await new Promise(res=>out.toBlob(res,'image/jpeg',0.78));
 }
 // ---------- versturen ----------
 function fail(t){const e=$('#err');e.textContent=t;e.hidden=false;go(5)}
@@ -334,13 +335,14 @@ async function verstuur(){
  if(!v('sigdatK'))return fail('Vul de datum bij de handtekening van de klant in.');
  if(PADS.padM.st.signed&&!v('sigdatM'))return fail('Vul de datum bij de handtekening van de monteur in.');
  try{localStorage.setItem('dcs_monteur',v('monteur'))}catch(e){}
- const btn=$('#next');btn.disabled=true;btn.textContent='Rapport maken…';
- const blob=await rapport();btn.textContent='Versturen…';
+ const btn=$('#next');btn.disabled=true;btn.textContent='Versturen…';
  const r=rps(),bads=cd.filter(z=>z.v==='Niet OK'),meer=$('input[name=meer]:checked').value==='Ja';
  const data={_subject:'OPLEVERING '+(bads.length||r.length?'(met restpunten)':'✓')+' – '+v('naam'),_template:'table',Klant:v('naam'),Adres:v('adres')||'-',Telefoon:v('tel')||'-',Datum:v('datum'),Klusnummer:v('nr')||'-',Geplaatst:geplaatst()||v('ontwerp')||'-','Monteur / uren':[v('monteur'),v('uren')?v('uren')+' uur':''].filter(Boolean).join(' · ')||'-','Controle':cd.filter(z=>z.v==='OK').length+' OK, '+bads.length+' niet OK, '+cd.filter(z=>z.v==='N.v.t.').length+' n.v.t.','Niet OK':bads.length?bads.map(z=>z.t+': '+z.n).join(' | '):'-',Meerwerk:meer?[v('meeromschr'),v('meerbedrag')?eur(v('meerbedrag')):'',v('meerakk')].filter(Boolean).join(' · '):'Geen',Restpunten:r.length?r.map(z=>z.t+(z.d?' ('+z.d+')':'')).join(' | '):'Geen',Opmerkingen:v('opm')||'-',Restbedrag:v('totaal')?eur(rest())+' – '+v('betstatus'):'-',Tevredenheid:stars?stars+'/5':'-','Reactie klant':v('reactie')||'-','Review vragen':$('#reviewok').checked?'Ja':'Nee','Foto\'s':FOTO.voor.length+' vóór, '+FOTO.na.length+' na (in rapport)','Akkoord klant':'Ja, ondertekend door '+(v('signaamK')||v('naam'))+' op '+v('sigdatK'),'Ondertekend monteur':(v('signaamM')||v('monteur')||'-')+' op '+v('sigdatM')};
  let sent=false;
- try{const fd=new FormData();Object.entries(data).forEach(([k,val])=>fd.append(k,val));if(blob)fd.append('attachment',blob,'opleverrapport-'+v('naam').replace(/\W+/g,'-')+'.jpg');const res=await fetch('https://formsubmit.co/ajax/'+KEY,{method:'POST',headers:{Accept:'application/json'},body:fd});const j=await res.json().catch(()=>({}));sent=res.ok&&String(j.success)==='true'}catch(e){}
- if(!sent){try{data['Rapport']='Kon niet als bijlage mee';const res=await fetch('https://formsubmit.co/ajax/'+KEY,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await res.json().catch(()=>({}));sent=res.ok&&String(j.success)==='true'}catch(e){}}
+ data['Rapport']='Het opleverrapport (met foto\'s en handtekeningen) is na het versturen op de telefoon gemaakt en kan met de klant gedeeld worden.';
+ for(let poging=0;poging<2&&!sent;poging++){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);try{const res=await fetch('https://formsubmit.co/ajax/'+KEY,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ac.signal});const j=await res.json().catch(()=>({}));sent=res.ok&&String(j.success)==='true'}catch(e){}clearTimeout(to);if(!sent&&!poging)btn.textContent='Nog een keer proberen…'}
+ if(sent){btn.textContent='Rapport maken…'}
+ const blob=sent?await rapport().catch(()=>null):null;
  btn.disabled=false;btn.textContent='Oplevering versturen';
  if(!sent)return fail('Versturen lukte niet. Controleer je internetverbinding en probeer het opnieuw. Je gegevens blijven bewaard.');
  try{localStorage.removeItem(STORE)}catch(e){}
