@@ -146,12 +146,8 @@ $('#f').addEventListener('submit',async ev=>{
     x.fillStyle='#C9BBA6';x.fillRect(60,y+225,W-120,2);x.fillStyle='#1C1816';x.font='bold 26px sans-serif';x.fillText('Naam: '+naam,60,y+260);x.fillText('Datum: '+datumNL,60,y+295);
     x.fillStyle='#6B6258';x.font='20px sans-serif';x.fillText('Digitaal ondertekend op '+tijd+' · akkoord met offerte en algemene voorwaarden · KvK 96272287',40,600);
     return await new Promise(r=>c.toBlob(r,'image/png'))})();
-  let ok=false;
-  try{
-    const fd=new FormData();Object.entries(data).forEach(([k,v])=>fd.append(k,v));if(blob)fd.append('attachment',blob,'handtekening-'+naam.replace(/\W+/g,'-')+'.png');
-    const r=await fetch('https://formsubmit.co/ajax/'+KEY,{method:'POST',headers:{Accept:'application/json'},body:fd});const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)==='true';
-  }catch(e){}
-  if(!ok){try{data.Handtekening='Getekend op het scherm (bijlage kon niet mee)';const r=await fetch('https://formsubmit.co/ajax/'+KEY,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)==='true'}catch(e){}}
+  let ok=false;data.Handtekening='Getekend op het scherm (staat ook in het dashboard)';
+  for(let i=0;i<2&&!ok;i++){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);try{const r=await fetch('https://formsubmit.co/ajax/'+KEY,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ac.signal});const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)==='true'}catch(e){}clearTimeout(to);if(!ok&&!i)btn.textContent='Nog een keer proberen…'}
   const msg='Hallo De Composiet Specialist, ik ga akkoord met de offerte'+(get('nr')?' '+get('nr'):'')+' ('+(prijs?eur(prijs):'volgens offerte')+') en heb de akkoordverklaring ondertekend op '+tijd+'.\n\nNaam: '+naam;
   $('#waBtn').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
   if(ok){
