@@ -273,6 +273,7 @@ footer{background:linear-gradient(180deg,#1F1A15,#12100C)}
 .cgrid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}.ccard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px}.ccard h2{font-size:1.8rem;margin-bottom:14px}
 .cline{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}.cline svg{color:#8A6238;flex:none;width:26px;height:26px}.cline small{display:block;color:var(--muted);font-size:.85rem}.cline span{font-weight:600;overflow-wrap:anywhere}.ccard .uren li{max-width:none}
 .revgrid{display:grid;gap:28px;margin-top:24px;align-items:start}@media(min-width:900px){.revgrid{grid-template-columns:1fr 1.1fr}}
+.revlist{display:grid;gap:14px;margin-top:18px}.revcard{margin:0;background:var(--surface);border:1px solid var(--line);border-left:4px solid #C49A62;border-radius:14px;padding:18px 20px}.revst{color:#E0A526;font-size:1.25rem;letter-spacing:2px}.revcard blockquote{margin:8px 0;font-size:1.1rem;font-weight:600;color:var(--ink)}.revcard figcaption{font-size:.92rem;color:var(--muted)}.revcard figcaption span{margin-left:6px;opacity:.8}
 .revnote{font-size:.9rem;color:var(--muted)}.revform{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:14px}
 .revform label{display:grid;gap:6px;font-weight:600}.revform input:not([type=radio]):not([type=checkbox]),.revform textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
 .stars{border:0;padding:0;margin:0}.stars legend{font-weight:600;margin-bottom:6px;padding:0}.starrow{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
@@ -374,7 +375,10 @@ footer{background:linear-gradient(180deg,#1F1A15,#12100C)}
   <h2>Wat klanten zeggen</h2>
   <div class="revgrid">
     <div><p class="lead" style="margin-top:0">Heeft De Composiet Specialist jouw schutting geplaatst? Vertel andere tuinliefhebbers hoe het ging. Na controle zetten we je review op deze pagina.</p>
-      <p class="revnote">We plaatsen alleen echte reviews van klanten, met voornaam en woonplaats.</p></div>
+      <p class="revnote">We plaatsen alleen echte reviews van klanten, met voornaam en woonplaats.</p>
+      <div class="revlist">
+        <figure class="revcard"><div class="revst" aria-label="5 van 5 sterren">★★★★★</div><blockquote>“Schutting staat netjes erin.”</blockquote><figcaption><b>Bart</b> · Gendt <span>december 2026</span></figcaption></figure>
+      </div></div>
     <form id="revform" class="revform" novalidate>
       <label>Voornaam<input id="rnaam" autocomplete="given-name" required></label>
       <label>Woonplaats<input id="rplaats" autocomplete="address-level2"></label>
