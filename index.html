@@ -504,6 +504,7 @@ const layouts={
  L:{label:'2 zijdes – L-vorm',title:'2 zijdes',description:'L-vorm, met één hoek',count:2,angles:[-90],plan:[[[38,99],[38,21]],[[38,21],[119,21]]]},
  U:{label:'3 zijdes – U-vorm',title:'3 zijdes',description:'U-vorm, tuin rondom',count:3,angles:[-90,-90],plan:[[[38,99],[38,21]],[[38,21],[119,21]],[[119,21],[119,99]]]},
  corners4:{label:'4 zijdes – verspringing',title:'4 zijdes',description:'Met een verspringing',count:4,angles:[-90,-90,90],plan:[[[26,99],[26,21]],[[26,21],[77,21]],[[77,21],[77,60]],[[77,60],[135,60]]]},
+ rondom4:{label:'4 zijdes – rondom',title:'4 zijdes rondom',description:'Tuin rondom, van huis tot garage',count:4,angles:[-90,-90,-90],plan:[[[30,62],[30,21]],[[30,21],[130,21]],[[130,21],[130,99]],[[130,99],[48,99]]]},
  lines2:{label:'2 losse lijnen',description:'Twee aparte schuttingen',count:2,angles:[],plan:[[[43,99],[43,21]],[[112,99],[112,21]]]},
  mixed3:{label:'L-vorm + losse lijn',description:'Twee zijdes met één losse lijn',count:3,angles:[-90],plan:[[[28,99],[28,21]],[[28,21],[80,21]],[[122,99],[122,21]]]},
  lines3:{label:'3 losse lijnen',description:'Drie aparte schuttingen',count:3,angles:[],plan:[[[27,99],[27,21]],[[80,99],[80,21]],[[133,99],[133,21]]]},
@@ -629,7 +630,7 @@ document.getElementById('form').addEventListener('submit',function(e){e.preventD
  .finally(function(){if(btn){btn.disabled=false;btn.textContent=btn.dataset.t}})});
 
 var KORTING=10;
-function palenCount(s){var G={straight:1,L:1,U:1,corners4:1,Z:1,T:1,lines2:2,lines3:3,lines4:4,mixed3:2}[s.shape]||1,L=s.lengths||[],tot=0;L.forEach(function(len,i){var gap=i===0?s.gate+(s.gate2&&s.gate2Seg===0?s.gate2:0):(i===1&&s.gate2&&s.gate2Seg===1?s.gate2:0);if(gap){var g0=(len-gap)/2;tot+=2*Math.max(1,Math.ceil(g0/1.8))+2}else tot+=Math.max(1,Math.ceil(len/1.8))+1});return Math.max(2,tot-(L.length-G))}
+function palenCount(s){var G={straight:1,L:1,U:1,corners4:1,rondom4:1,Z:1,T:1,lines2:2,lines3:3,lines4:4,mixed3:2}[s.shape]||1,L=s.lengths||[],tot=0;L.forEach(function(len,i){var gap=i===0?s.gate+(s.gate2&&s.gate2Seg===0?s.gate2:0):(i===1&&s.gate2&&s.gate2Seg===1?s.gate2:0);if(gap){var g0=(len-gap)/2;tot+=2*Math.max(1,Math.ceil(g0/1.8))+2}else tot+=Math.max(1,Math.ceil(len/1.8))+1});return Math.max(2,tot-(L.length-G))}
 function breakdown(s,len,rate,gp){
  var km=Math.max(0,Number(el('km').value)||0),old=el('old').value==='1';
  var fence=len*rate,base=len*(s.base>=.25?P.onderprofiel_25:s.base>.05?P.onderprofiel_9:0),gate=gp||0,palen=palenCount(s),beton=palen*P.snelbeton,afbr=old?len*P.slopen:0,tr=km*P.transport_km,disc=Math.round((fence+gate)*KORTING)/100,total=fence+base+beton+afbr+gate+tr-disc;
