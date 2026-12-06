@@ -327,7 +327,7 @@ footer{background:linear-gradient(180deg,#1F1A15,#12100C)}
 </style>
 </head>
 <body>
-<div class="promobar">🎉 Openingsactie: <b>10% korting</b> op alle composiet schuttingen en poorten, alleen voor de eerste 20 klanten! <a href="#offerte">Vraag offerte aan</a></div>
+<div class="promobar">✅ Gratis en vrijblijvende offerte · binnen 2 weken geplaatst · <a href="#offerte">Vraag offerte aan</a></div>
 <div class="usp"><div class="w"><span>Composietschuttingen &amp; poorten op maat</span><span>Vrijblijvende offerte, inclusief montage</span><span><b>✓</b> Binnen 2 weken geplaatst</span><span><b>✓</b> 10 jaar garantie</span><a href="tel:+31641071486" style="text-decoration:none;font-weight:600">Bel 06 41 07 14 86</a></div></div>
 
 <main id="top">
@@ -338,7 +338,6 @@ footer{background:linear-gradient(180deg,#1F1A15,#12100C)}
     <p class="kick">De specialist in composiet</p>
     <h1>Composiet schuttingen. <em>Strak, onderhoudsvrij en vakkundig geplaatst.</em></h1>
     <p>Duurzame composiet schuttingen met zwarte aluminium palen, op maat geplaatst door ons eigen team. Geen schilderwerk, geen rot en jarenlang mooi. Inclusief professionele montage, binnen 2 weken geplaatst. Met <strong>10 jaar fabrieksgarantie</strong> en <strong>2 jaar montagegarantie</strong>.</p>
-    <p class="promo">🎉 Openingsactie: 10% korting voor de eerste 20 klanten</p>
     <div class="cta"><a class="btn barrow" href="#offerte">Gratis offerte maken <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn o" href="#schuttingen">Bekijk alle schuttingen</a></div>
     <p class="from">Vanaf <span data-pr="horizontaal">€ 190</span> per meter · inclusief montage</p>
   </div>
@@ -475,7 +474,7 @@ footer{background:linear-gradient(180deg,#1F1A15,#12100C)}
       <p class="caption">Sleep met je vinger of muis om het ontwerp te draaien. Schematische weergave, geen bouwtekening.</p>
       <div class="totals"><div class="stat"><small>Lengte</small><strong id="meters"></strong></div><div class="stat"><small>Poort</small><strong id="gateout"></strong></div><span id="price" hidden></span></div>
       <p id="warning" class="notice"></p>
-      <div class="pricebox"><h3>Prijsindicatie incl. montage</h3><p class="pbpromo">🎉 Openingsactie: 10% korting op schutting en poort is al verwerkt in deze prijs (eerste 20 klanten).</p><div class="big" id="big"></div><ul class="lines" id="lines"></ul><p class="notice">Indicatieve prijzen incl. btw. Snelbeton <span data-pr="snelbeton">€ 11,75</span> per paal (1 zak), transport <span data-pr="transport_km">€ 1,50</span> per km enkele reis. Definitieve prijs na controle. Gratis en vrijblijvend.</p></div>
+      <div class="pricebox"><h3>Prijsindicatie incl. montage</h3><div class="big" id="big"></div><ul class="lines" id="lines"></ul><p class="notice">Indicatieve prijzen incl. btw. Snelbeton <span data-pr="snelbeton">€ 11,75</span> per paal (1 zak), transport <span data-pr="transport_km">€ 1,50</span> per km enkele reis. Definitieve prijs na controle. Gratis en vrijblijvend.</p></div>
       <button id="quote" class="btn" type="button">Offerte met dit ontwerp</button>
     </section>
   </div>
@@ -629,7 +628,7 @@ document.getElementById('form').addEventListener('submit',function(e){e.preventD
  .catch(function(){err.innerHTML='';var t=document.createElement('span');t.textContent='Versturen per e-mail is niet gelukt. Stuur je offerte via WhatsApp, dan ontvangen wij hem direct.';err.append(t,document.createElement('br'),waBtn(wa,'Offerte via WhatsApp sturen'));err.style.display='block'})
  .finally(function(){if(btn){btn.disabled=false;btn.textContent=btn.dataset.t}})});
 
-var KORTING=10;
+var KORTING=0;
 function palenCount(s){var G={straight:1,L:1,U:1,corners4:1,rondom4:1,Z:1,T:1,lines2:2,lines3:3,lines4:4,mixed3:2}[s.shape]||1,L=s.lengths||[],tot=0;L.forEach(function(len,i){var gap=i===0?s.gate+(s.gate2&&s.gate2Seg===0?s.gate2:0):(i===1&&s.gate2&&s.gate2Seg===1?s.gate2:0);if(gap){var g0=(len-gap)/2;tot+=2*Math.max(1,Math.ceil(g0/1.8))+2}else tot+=Math.max(1,Math.ceil(len/1.8))+1});return Math.max(2,tot-(L.length-G))}
 function breakdown(s,len,rate,gp){
  var km=Math.max(0,Number(el('km').value)||0),old=el('old').value==='1';
