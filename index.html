@@ -615,6 +615,7 @@ document.getElementById('form').addEventListener('submit',function(e){e.preventD
  var wa='https://wa.me/31641071486?text='+encodeURIComponent(wt);
  if(window.gcEv)window.gcEv('offerte-verstuurd','Offerte verstuurd');
  try{var CN={teak:'Teak',oak:'Eiken',walnut:'Walnoot',grey:'Grijs',black:'Antraciet'},PN={grain:'Houtnerf',rib:'Rhombus',brushed:'Geborsteld'};sendInbox('offerte',Object.assign({},data,{Meters:String(parseFloat(String(el('meters').textContent).replace(',','.'))||''),Kleur:CN[s.color]||s.color,Afwerking:PN[s.profile]||s.profile,Richting:s.dir==='v'?'Verticaal':'Horizontaal',Hoogte:String(Math.round(s.h*100)),Vorm:s.layoutLabel,Lijnen:(s.lengths||[]).join(';'),Onderprofiel:String(Math.round(s.base*100)),Poorten:String((s.gate?1:0)+(s.gate2?1:0)),Km:String(el('km').value||0)}))}catch(x){}
+ if(!(Number(el('km').value)>0)&&!/helmond/i.test(data.Woonplaats||''))data['Let op']='Afstand niet berekend: transportkosten zitten nog niet in de prijsindicatie';
  try{var pv=Number(String(el('price').textContent).replace(/[^0-9,]/g,'').replace(',','.'))||0,mv=parseFloat(String(el('meters').textContent).replace(',','.'))||0;
  var pb=pv<1000?'0-1000':pv<2000?'1000-2000':pv<3000?'2000-3000':pv<5000?'3000-5000':'5000+',mb=mv<5?'0-5':mv<10?'5-10':mv<20?'10-20':'20+';
  window.gcEv('prijs-'+pb,'Prijs offerte');window.gcEv('meters-'+mb,'Meters offerte')}catch(x){}
@@ -822,6 +823,8 @@ function calc(){var v=q.value.trim();if(!v||busy)return;if(v===lastQ)return;busy
    return show(d,coords,k,name)})}).catch(function(e){res.textContent=(e&&e.msg)||'Afstand berekenen lukte niet. Vul de kilometers hieronder zelf in.';lastQ=''}).then(function(){busy=false})}
 go.onclick=calc;q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();calc()}});
 var t;q.addEventListener('input',function(){clearTimeout(t);var v=q.value.trim();if(/^\d{4}\s?[a-z]{2}$/i.test(v))t=setTimeout(calc,700)});
+function auto(){if(Number(km.value)>0||busy)return;var pc=(document.getElementById('pc')||{}).value||'',pl=(document.getElementById('plaats')||{}).value||'',v=(pc.trim()+' '+pl.trim()).trim();if(!v||!(/^\d{4}\s?[a-z]{2}$/i.test(pc.trim())||pl.trim().length>2))return;q.value=v;calc()}
+['pc','plaats'].forEach(function(id){var x=document.getElementById(id);if(x)x.addEventListener('change',auto)});
 })();
 function syncOpts(){[['ogHeight','height'],['ogColor','color'],['ogBase','base']].forEach(function(p){var v=document.getElementById(p[1]).value;
 
