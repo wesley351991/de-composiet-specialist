@@ -26,7 +26,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wat kost een composietschutting?", "acceptedAnswer": {"@type": "Answer", "text": "Horizontale composietschuttingen met aluminium palen vanaf € 190 per meter, verticale vanaf € 220 per meter, inclusief montage. Poorten vanaf € 750. Snelbeton kost € 11,75 per meter. Transport (€ 1,50 per km vanaf Helmond) en extra opties worden apart berekend."}}, {"@type": "Question", "name": "Hoe werkt de 3D-offertetool?", "acceptedAnswer": {"@type": "Answer", "text": "Kies je indeling, de lengte per lijn, de kleur, de hoogte en eventueel een poort. Je ziet direct je ontwerp en een prijsindicatie."}}, {"@type": "Question", "name": "Kan mijn oude schutting worden verwijderd?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Slopen kost € 50 per meter en kies je in de offertetool. Afvoeren en een eventueel hoogteverschil in de tuin stemmen we apart met je af."}}, {"@type": "Question", "name": "Welke kleuren en profielen zijn mogelijk?", "acceptedAnswer": {"@type": "Answer", "text": "Teak, eiken, walnoot, grijs en antraciet. Kies uit Rhombus, houtnerf of geborsteld, horizontaal of verticaal."}}, {"@type": "Question", "name": "Hoe snel kan de schutting geplaatst worden?", "acceptedAnswer": {"@type": "Answer", "text": "Binnen 2 weken na akkoord op de offerte staat je nieuwe schutting. Een schutting van acht meter plaatsen we meestal binnen een dag."}}, {"@type": "Question", "name": "Hoe zit het met betaling?", "acceptedAnswer": {"@type": "Answer", "text": "Je betaalt 30% aanbetaling en de overige 70% na oplevering."}}, {"@type": "Question", "name": "Hoe onderhoud ik composiet?", "acceptedAnswer": {"@type": "Answer", "text": "Composiet is onderhoudsvrij: geen verf, beits of olie. Af en toe afspoelen met water en zachte zeep is genoeg."}}, {"@type": "Question", "name": "Trekt composiet krom of scheurt het?", "acceptedAnswer": {"@type": "Answer", "text": "Goed composiet in een aluminium kader houdt zijn vorm. Bij warmte zet het iets uit; daarom laten we ruimte in de profielen."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F7F4EE;--surface:#FFFFFF;--ink:#1C1816;--muted:#6B6258;--line:#DDD3C4;--spruce:#1C1816;--moss:#8A6238;--amber:#C49A62;--amber-ink:#1C1816;--ground:#B9AC98;--c:#3A3F44;--sp:130px;
 --d:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--b:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;
@@ -326,6 +326,38 @@ footer{background:linear-gradient(180deg,#1F1A15,#12100C)}
 .gbar em{font:600 .85rem var(--b);font-style:normal;color:#2B1F14}
 .gbar .gr{font:600 .78rem var(--b);color:#2B1F14;white-space:nowrap}
 .cardimg img{padding-bottom:0}
+
+/* ===== Luxe uitstraling ===== */
+:root{--d:'Cormorant Garamond',Georgia,serif;--gold:linear-gradient(135deg,#E2C493 0%,#C49A62 45%,#9C7442 100%)}
+h1,h2,h3{text-transform:none!important;font-family:var(--d);font-weight:600;letter-spacing:-.01em;line-height:1.08}
+h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+.hero h1,.hero2 h1{font-size:clamp(2.7rem,7vw,5.4rem)!important;font-weight:600;line-height:1.02;max-width:14ch!important}
+.hero h1 em{font-style:italic;font-weight:500;display:block;margin-top:.15em;font-size:.62em;line-height:1.15;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .kick{color:#E2C493;letter-spacing:.32em}
+.kick{letter-spacing:.28em;display:inline-flex;align-items:center;gap:14px}
+.kick::before,.kick::after{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+.btn{letter-spacing:.06em}
+.btn:not(.o){background:var(--gold)!important;color:#1C1816!important;box-shadow:0 10px 28px -12px rgba(156,116,66,.75)}
+.btn:not(.o):hover{filter:brightness(1.06)}
+.uspstrip{background:#1C1816!important;border-top:1px solid rgba(196,154,98,.35);border-bottom:1px solid rgba(196,154,98,.35)}
+.uspstrip span{color:#E2C493!important;letter-spacing:.06em}
+section .w h2+p,section .lead{line-height:1.75}
+.card,.cards>*,.step,.faq>*,.ptable{border-color:rgba(196,154,98,.22)!important;box-shadow:0 24px 60px -36px rgba(28,24,22,.35)}
+.cardbody h3,.card h3{font-size:1.65rem}
+.foot{background:radial-gradient(1200px 400px at 50% 0,#2A221D,#141110)!important}
+.legalbar{background:#0F0D0C!important;border-top:1px solid rgba(196,154,98,.25)}
+.foot h3{color:#E2C493!important}
+::selection{background:#C49A62;color:#1C1816}
+body,h1,h2,h3,.cprice,[data-pr]{font-variant-numeric:lining-nums}
+.hero .kick::before,.hero .kick::after{display:none}
+@media (max-width:640px){
+ .hero .kick{letter-spacing:.18em;font-size:.72rem}
+ .kick::before,.kick::after{width:20px}
+ .hero .nlbadge{font-size:.9rem;padding:7px 14px}
+ .hero .gbadge{font-size:.82rem;padding:6px 12px}
+ .uspstrip span{font-size:.8rem}
+}
+/* ===== einde luxe ===== */
 </style>
 </head>
 <body>
